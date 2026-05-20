@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: Config-Server
+
+  profiles:
+    active: native
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: ${CONFIG_REPO_URI:https://github.com/lihiniapsara/Smart-Clinic-Configurations.git}
+          search-paths: platform,services
+        native:
+          search-locations:
+            - classpath:/configurations
+            - classpath:/configurations/platform
+            - classpath:/configurations/services
+
+
+server:
+  port: 9000
+

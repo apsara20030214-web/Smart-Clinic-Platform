@@ -1,0 +1,37 @@
+spring:
+  mvc:
+    problemdetails:
+      enabled: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:12500/eca
+    username: postgres
+    password: psql
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+servlet:
+  multipart:
+    enabled: true
+    max-file-size: 5MB
+    max-request-size: 10MB
+
+server:
+  port: 8000
+  forward-headers-strategy: framework
+
+app:
+  storage:
+    provider: ${PATIENT_STORAGE_PROVIDER:local}
+    path: ${user.home}/ijse/eca/patients
+    gcs:
+      bucket: ${GCS_BUCKET_NAME:}
+      project-id: ${GCP_PROJECT_ID:}

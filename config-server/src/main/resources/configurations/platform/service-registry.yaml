@@ -1,0 +1,17 @@
+server:
+  port: 9001
+
+eureka:
+  instance:
+    hostname: ${VMID:${HOSTNAME}}
+    instance-id: ${spring.application.name}:${eureka.instance.hostname}:${server.port}
+    prefer-ip-address: false
+
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URLS:http://vm-node-a.platform:9001/eureka/,http://vm-node-b.platform:9001/eureka/,http://vm-node-c.platform:9001/eureka/}
+
+  server:
+    enable-self-preservation: false
